@@ -59,87 +59,89 @@
                 </div>
                 <p class="text-secondary mb-4">Recibí alertas y avisos sobre el consumo y el estado de tus dispositivos.</p>
 
-                <div class="d-flex flex-column gap-3">
-                    <div class="card border-success p-4 shadow-sm">
-                        <div class="d-flex align-items-center justify-content-between">
-                            <div class="d-flex align-items-center gap-3">
-                                <div class="fs-4 bg-success-subtle text-success rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
-                                    <i class="bi bi-bell"></i>
+                <form method="POST" action="{{ url_for('save_notifications') }}">
+                    <div class="d-flex flex-column gap-3">
+                        <div class="card border-success p-4 shadow-sm">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="fs-4 bg-success-subtle text-success rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                        <i class="bi bi-bell"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="fw-bold mb-1">Notificaciones generales</h5>
+                                        <p class="text-secondary small mb-0">Alertas del sistema y actualizaciones.</p>
+                                    </div>
                                 </div>
-                                <div>
-                                    <h5 class="fw-bold mb-1">Notificaciones generales</h5>
-                                    <p class="text-secondary small mb-0">Alertas del sistema y actualizaciones.</p>
+                                <div class="form-check form-switch fs-4">
+                                    <input class="form-check-input" type="checkbox" role="switch" name="notificaciones_generales" onchange="this.form.submit()" {% if settings.notificaciones_generales %}checked{% endif %}>
                                 </div>
-                            </div>
-                            <div class="form-check form-switch fs-4">
-                                <input class="form-check-input" type="checkbox" role="switch" checked>
                             </div>
                         </div>
-                    </div>
 
-                    <div class="card border-success p-4 shadow-sm">
-                        <div class="d-flex align-items-center justify-content-between">
-                            <div class="d-flex align-items-center gap-3">
-                                <div class="fs-4 bg-success-subtle text-success rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
-                                    <i class="bi bi-clock-history"></i>
+                        <div class="card border-success p-4 shadow-sm">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="fs-4 bg-success-subtle text-success rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                        <i class="bi bi-clock-history"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="fw-bold mb-1">Consumo elevado</h5>
+                                        <p class="text-secondary small mb-0">Te avisaremos si el consumo es mayor a lo habitual.</p>
+                                    </div>
                                 </div>
-                                <div>
-                                    <h5 class="fw-bold mb-1">Consumo elevado</h5>
-                                    <p class="text-secondary small mb-0">Te avisaremos si el consumo es mayor a lo habitual.</p>
+                                <div class="form-check form-switch fs-4">
+                                    <input class="form-check-input" type="checkbox" role="switch" name="consumo_elevado" onchange="this.form.submit()" {% if settings.consumo_elevado %}checked{% endif %}>
                                 </div>
-                            </div>
-                            <div class="form-check form-switch fs-4">
-                                <input class="form-check-input" type="checkbox" role="switch" checked>
                             </div>
                         </div>
-                    </div>
 
-                    <div class="card border-success p-4 shadow-sm">
-                        <div class="d-flex align-items-center justify-content-between">
-                            <div class="d-flex align-items-center gap-3">
-                                <div class="fs-4 bg-success-subtle text-success rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
-                                    <i class="bi bi-exclamation-triangle"></i>
+                        <div class="card border-success p-4 shadow-sm">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="fs-4 bg-success-subtle text-success rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                        <i class="bi bi-exclamation-triangle"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="fw-bold mb-1">Dispositivo desconectado</h5>
+                                        <p class="text-secondary small mb-0">Te avisaremos si un dispositivo se desconecta.</p>
+                                    </div>
                                 </div>
-                                <div>
-                                    <h5 class="fw-bold mb-1">Dispositivo desconectado</h5>
-                                    <p class="text-secondary small mb-0">Te avisaremos si un dispositivo se desconecta.</p>
+                                <div class="form-check form-switch fs-4">
+                                    <input class="form-check-input" type="checkbox" role="switch" name="dispositivo_desconectado" onchange="this.form.submit()" {% if settings.dispositivo_desconectado %}checked{% endif %}>
                                 </div>
-                            </div>
-                            <div class="form-check form-switch fs-4">
-                                <input class="form-check-input" type="checkbox" role="switch" checked>
                             </div>
                         </div>
-                    </div>
 
-                    <div class="card border-success p-4 shadow-sm">
-                        <div class="d-flex align-items-center justify-content-between">
+                        <div class="card border-success p-4 shadow-sm">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="fs-4 bg-success-subtle text-success rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                        <i class="bi bi-alarm"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="fw-bold mb-1">Recordatorios de horario</h5>
+                                        <p class="text-secondary small mb-0">Avisos de encendido/apagado programado.</p>
+                                    </div>
+                                </div>
+                                <div class="form-check form-switch fs-4">
+                                    <input class="form-check-input" type="checkbox" role="switch" name="recordatorios_horario" onchange="this.form.submit()" {% if settings.recordatorios_horario %}checked{% endif %}>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="alarma.html" class="card border-success p-4 text-dark text-decoration-none shadow-sm">
                             <div class="d-flex align-items-center gap-3">
                                 <div class="fs-4 bg-success-subtle text-success rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
-                                    <i class="bi bi-alarm"></i>
+                                    <i class="bi bi-bell-fill"></i>
                                 </div>
                                 <div>
-                                    <h5 class="fw-bold mb-1">Recordatorios de horario</h5>
-                                    <p class="text-secondary small mb-0">Avisos de encendido/apagado programado.</p>
+                                    <h5 class="fw-bold mb-1">Alarmas</h5>
+                                    <p class="text-secondary small mb-0">Configurá alarmas para tus dispositivos.</p>
                                 </div>
+                                <i class="bi bi-chevron-right text-secondary ms-auto"></i>
                             </div>
-                            <div class="form-check form-switch fs-4">
-                                <input class="form-check-input" type="checkbox" role="switch" checked>
-                            </div>
-                        </div>
+                        </a>
                     </div>
-                    <a href="alarma.html" class="card border-success p-4 text-dark text-decoration-none shadow-sm">
-                        <div class="d-flex align-items-center gap-3">
-                            <div class="fs-4 bg-success-subtle text-success rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
-                                <i class="bi bi-bell-fill"></i>
-                            </div>
-                            <div>
-                                <h5 class="fw-bold mb-1">Alarmas</h5>
-                                <p class="text-secondary small mb-0">Configurá alarmas para tus dispositivos.</p>
-                            </div>
-                            <i class="bi bi-chevron-right text-secondary ms-auto"></i>
-                        </div>
-                    </a>
-                </div>
+                </form>
             </div>
         </div>
     </main>

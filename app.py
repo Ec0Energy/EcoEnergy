@@ -134,6 +134,107 @@ def create_app(test_config=None):
         session.clear()
         return redirect(url_for("home"))
 
+
+    @app.get("/pages/notificaciones.html")
+    def notifications_page():
+        settings = {
+            "notificaciones_generales": True,
+            "consumo_elevado": True,
+            "dispositivo_desconectado": True,
+            "recordatorios_horario": True,
+        }
+        user_id = session.get("user_id")
+        if user_id:
+            with db_connection() as connection:
+                cursor = connection.cursor(dictionary=True)
+                cursor.execute(
+                    """
+                    SELECT
+                        notificaciones_generales,
+                        consumo_elevado,
+                        dispositivo_desconectado,
+                        recordatorios_horario
+                    FROM notification_settings
+                    WHERE user_id = %s
+                    """,
+                    (user_id,),
+                )
+                row = cursor.fetchone()
+                cursor.close()
+            if row:
+                settings = {
+                    "notificaciones_generales": bool(row["notificaciones_generales"]),
+                    "consumo_elevado": bool(row["consumo_elevado"]),
+                    "dispositivo_desconectado": bool(row["dispositivo_desconectado"]),
+                    "recordatorios_horario": bool(row["recordatorios_horario"]),
+                }
+        return render_template("pages/notificaciones.html", settings=settings)
+
+    @app.post("/notificaciones")
+    def save_notifications():
+        user_id = session.get("user_id")
+        if not user_id:
+            return redirect(url_for("pages", page_name="iniciarSesion"))
+
+        notificaciones_generales = "notificaciones_generales" in request.form
+        consumo_elevado = "consumo_elevado" in request.form
+        dispositivo_desconectado = "dispositivo_desconectado" in request.form
+        recordatorios_horario = "recordatorios_horario" in request.form
+
+        with db_connection() as connection:
+            cursor = connection.cursor()
+            cursor.execute(
+                """
+                INSERT INTO notification_settings (
+                    user_id,
+                    notificaciones_generales,
+                    consumo_elevado,
+                    dispositivo_desconectado,
+                    recordatorios_horario
+                )
+                VALUES (%s, %s, %s, %s, %s)
+                ON DUPLICATE KEY UPDATE
+                    notificaciones_generales = VALUES(notificaciones_generales),
+                    consumo_elevado = VALUES(consumo_elevado),
+                    dispositivo_desconectado = VALUES(dispositivo_desconectado),
+                    recordatorios_horario = VALUES(recordatorios_horario)
+                """,
+                (
+                    user_id,
+                    notificaciones_generales,
+                    consumo_elevado,
+                    dispositivo_desconectado,
+                    recordatorios_horario,
+                ),
+            )
+            connection.commit()
+            cursor.close()
+
+        return redirect(url_for("notifications_page"))
+
+    @app.post("/reportar-problema")
+    def report_problem():
+        user_id = session.get("user_id")
+        problem_type = request.form.get("problem_type", "").strip()
+        description = request.form.get("description", "").strip()
+
+        if not problem_type:
+            return redirect(url_for("pages", page_name="reporteproblema"))
+
+        with db_connection() as connection:
+            cursor = connection.cursor()
+            cursor.execute(
+                """
+                INSERT INTO problem_reports (user_id, problem_type, description)
+                VALUES (%s, %s, %s)
+                """,
+                (user_id, problem_type, description or None),
+            )
+            connection.commit()
+            cursor.close()
+
+        return redirect(url_for("pages", page_name="reporteproblema"))
+    
     return app
 
 

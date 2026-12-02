@@ -72,21 +72,21 @@
                 </div>
                 <p class="text-secondary mb-4">Contanos qué está pasando y te ayudaremos a solucionarlo lo antes posible.</p>
 
-                <form>
+                <form method="POST" action="{{ url_for('report_problem') }}">
                     <div class="mb-4">
                         <label class="form-label fw-semibold small text-secondary">Tipo de problema</label>
-                        <select class="form-select py-3">
-                            <option selected disabled>Seleccioná una opción</option>
-                            <option value="1">Falla en dispositivo</option>
-                            <option value="2">Problema con la cuenta</option>
-                            <option value="3">Error de lectura de consumo</option>
-                            <option value="4">Otro</option>
+                        <select class="form-select py-3" name="problem_type" required>
+                            <option value="" selected disabled>Seleccioná una opción</option>
+                            <option value="Falla en dispositivo">Falla en dispositivo</option>
+                            <option value="Problema con la cuenta">Problema con la cuenta</option>
+                            <option value="Error de lectura de consumo">Error de lectura de consumo</option>
+                            <option value="Otro">Otro</option>
                         </select>
                     </div>
 
                     <div class="mb-4">
                         <label class="form-label fw-semibold small text-secondary">Descripción</label>
-                        <textarea class="form-control p-3" rows="4" placeholder="Escribí lo que sucede..."></textarea>
+                        <textarea class="form-control p-3" name="description" rows="4" placeholder="Escribí lo que sucede..."></textarea>
                         <div class="text-end text-secondary small mt-1">0/500</div>
                     </div>
 
